@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1628">
+  <title>Jiquitaia · Reservas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-aba="saloes">
+  <!-- ============ TOPO ============ -->
+  <header class="topo">
+    <div class="marca">
+      <span class="logo">Jiquitaia</span>
+      <span class="sub" id="rodape">Painel de reservas</span>
+    </div>
+
+    <div class="controle">
+      <span class="rotulo">Data</span>
+      <div class="segmentado" id="atalhos-data">
+        <button data-atalho="0">Hoje</button>
+        <button data-atalho="1">Amanhã</button>
+      </div>
+      <input type="date" id="data">
+      <span class="dia-semana" id="dia-semana"></span>
+    </div>
+
+    <div class="controle">
+      <span class="rotulo">Período</span>
+      <div class="segmentado" id="periodos"></div>
+      <span class="janela" id="janela"></span>
+    </div>
+
+    <div class="ocupacao">
+      <div class="ocupacao-texto">
+        <span class="rotulo">Ocupação de reservas</span>
+        <strong id="ocup-numeros">–</strong>
+      </div>
+      <div class="barra">
+        <div class="barra-ocupado" id="barra-ocupado"></div>
+        <div class="barra-pendente" id="barra-pendente"></div>
+      </div>
+      <div class="ocupacao-legenda" id="ocup-legenda"></div>
+    </div>
+  </header>
+
+  <div class="aviso" id="aviso" hidden></div>
+
+  <main class="painel">
+    <!-- ============ LATERAL: FILA ============ -->
+    <aside class="card fila">
+      <div class="card-titulo">
+        <h2>Fila de solicitações</h2>
+        <span class="contador" id="fila-contador">0</span>
+      </div>
+
+      <div class="fila-lista" id="fila"></div>
+
+      <details class="novo-pedido">
+        <summary>+ Novo pedido</summary>
+        <form id="form-pedido">
+          <input name="nome" placeholder="Nome do cliente" required>
+          <div class="linha">
+            <input name="pessoas" type="number" min="1" max="20" value="2" required title="Pessoas">
+            <select name="horario" id="sel-horario"></select>
+          </div>
+          <input name="telefone" placeholder="Telefone (opcional)">
+          <input name="observacao" placeholder="Observação (opcional)">
+          <button class="btn primario" type="submit">Adicionar à fila</button>
+        </form>
+      </details>
+      <button class="btn fantasma" id="btn-teste">🧪 Gerar pedido de teste</button>
+    </aside>
+
+    <!-- ============ CENTRO: MAPA ============ -->
+    <section class="card mapa-card">
+      <div class="card-titulo">
+        <h2>Mapa dos salões</h2>
+        <span class="dica" id="dica-mapa">Clique em <b>Acomodar</b> num pedido e depois numa mesa livre.</span>
+      </div>
+      <div class="mapa" id="mapa"></div>
+    </section>
+
+    <!-- ============ EMBAIXO: CONFIRMADOS ============ -->
+    <section class="card confirmados">
+      <div class="card-titulo">
+        <h2>Confirmados / acomodados</h2>
+        <span class="contador" id="conf-contador">0</span>
+      </div>
+      <div class="tabela-scroll">
+      <table>
+        <thead>
+          <tr><th>Horário</th><th>Cliente</th><th>Pessoas</th><th>Mesa</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="lista-confirmados"></tbody>
+      </table>
+      </div>
+    </section>
+  </main>
+
+  <nav class="abas" id="abas">
+    <button data-aba="fila">📋 Fila <span class="badge" id="aba-fila"></span></button>
+    <button data-aba="saloes">🍽️ Salões</button>
+    <button data-aba="conf">✅ Acomodados <span class="badge" id="aba-conf"></span></button>
+  </nav>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
