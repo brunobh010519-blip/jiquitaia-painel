@@ -1,13 +1,3 @@
-File "/opt/render/project/src/app.py", line 26, in <module>
-  TZ = ZoneInfo(config.FUSO_HORARIO)
-AttributeError: module 'config' has no attribute 'FUSO_HORARIO'
-```[cite: 9]
-
-Quando substituímos o `config.py`, faltou a linha `FUSO_HORARIO = "America/Sao_Paulo"` que o seu `app.py` usa para o horário de Brasília.
-
-Como você prefere sempre o código inteiro pronto para colar, aqui está o **`config.py` completo** já com o `FUSO_HORARIO = "America/Sao_Paulo"` no topo:
-
-```python
 # Configuração de salões, mesas, períodos e capacidade — Jiquitaia
 
 FUSO_HORARIO = "America/Sao_Paulo"
@@ -77,62 +67,4 @@ SALOES = [
                 "lugares": 4,
                 "maximo": 4,
                 "x": 57,
-                "y": 42,
-                "cadeiras": [
-                    [53, 39],
-                    [61, 39],
-                    [53, 45],
-                    [61, 45],
-                ],
-            },
-            {
-                "id": "mesa5",
-                "nome": "Mesa 5",
-                "lugares": 2,
-                "x": 74,
-                "y": 43,
-                "cadeiras": [
-                    [71, 42],
-                    [77, 45],
-                ],
-            },
-            {
-                "id": "mesa6",
-                "nome": "Mesa 6",
-                "lugares": 6,
-                "maximo": 8,
-                "x": 42,
-                "y": 51,
-                "cadeiras": [
-                    [38, 49],
-                    [42, 46],
-                    [46, 48],
-                    [47, 52],
-                    [44, 55],
-                    [39, 55],
-                    [36, 52],
-                    [40, 50],
-                ],
-            },
-        ],
-    },
-    {
-        "id": "salao2",
-        "nome": "Salão 2",
-        "mesas": [
-            {"id": "mesa7_14", "nome": "Mesas 7 + 14", "lugares": 8},
-            {"id": "mesa8", "nome": "Mesa 8", "lugares": 2},
-            {"id": "mesa9", "nome": "Mesa 9", "lugares": 2},
-            {"id": "mesa10", "nome": "Mesa 10", "lugares": 4},
-            {"id": "mesa11", "nome": "Mesa 11", "lugares": 4},
-            {"id": "mesa12", "nome": "Mesa 12", "lugares": 2},
-        ],
-    },
-    {
-        "id": "salao3",
-        "nome": "Salão 3",
-        "mesas": [
-            {"id": "mesa15_16_17", "nome": "Mesas 15 · 16 · 17", "lugares": 8},
-        ],
-    },
-]
+                "
