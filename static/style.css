@@ -177,7 +177,13 @@ input, select {
   border-radius: 8px;
   overflow: hidden;
 }
-.palco-3d img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.palco-3d > img:not(.boneco-cadeira) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
 
 /* Zona clicável invisível quando livre; só aparece ao acomodar ou quando ocupada */
 .pino-mesa {
@@ -218,7 +224,7 @@ input, select {
 .boneco { width: 9px; height: 13px; color: #fef08a; }
 
 /* Bonequinhos 3D sentados individualmente nas cadeiras */
-.boneco-cadeira {
+.palco-3d img.boneco-cadeira {
   position: absolute;
   transform: translate(-50%, -68%);
   width: 34px;
