@@ -11,6 +11,7 @@ const estado = {
 
 const $ = (s) => document.querySelector(s);
 const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+const MODO_CALIBRAR = new URLSearchParams(location.search).has("calibrar");
 
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -175,11 +176,12 @@ function desenharPino3D(mesa) {
     conteudo = `<div class="pino-topo">+ Sentar</div>`;
   }
 
-  // Vira o boneco 3D para olhar na direção do centro da mesa
+  // Bonecos 3D escalados em cqw, ancorados nos pés e com profundidade (z-index por y)
   const assentos = oc
     ? (mesa.cadeiras || []).slice(0, oc.pessoas).map(([cx, cy], idx) => {
         const espelhar = cx > mesa.x ? "espelhado" : "";
-        return `<img class="boneco-cadeira ${espelhar}" src="/static/img/boneco-3d.png" alt="Cliente sentado" style="left:${cx}%;top:${cy}%;animation-delay:${idx * 60}ms">`;
+        const z = Math.round(cy * 10);
+        return `<img class="boneco-cadeira ${espelhar}" src="/static/img/boneco-3d.png" alt="Cliente sentado" style="left:${cx}%;top:${cy}%;z-index:${z};animation-delay:${idx * 60}ms">`;
       }).join("")
     : "";
 
@@ -206,7 +208,10 @@ function desenharMapa() {
   const mapa = $("#mapa");
   mapa.classList.toggle("modo-acomodar", !!estado.acomodando);
   const dica = $("#dica-mapa");
-  if (estado.acomodando) {
+  if (MODO_CALIBRAR) {
+    dica.innerHTML = "<b>MODO CALIBRAR ATIVO:</b> clique em cada cadeira da maquete para ver o [x, y].";
+    dica.classList.add("ativa");
+  } else if (estado.acomodando) {
     const r = estado.acomodando;
     dica.innerHTML = `Acomodando <b>${esc(r.nome)} (${r.pessoas}p)</b> — toque numa mesa verde · <a href="#" id="cancelar-sel">cancelar</a>`;
     dica.classList.add("ativa");
@@ -222,10 +227,10 @@ function desenharMapa() {
     <div class="palco-3d-wrap">
       <div class="palco-3d-header">
         <span class="salao-nome">Salão 1</span>
-        <span class="tag-ativo">Ativo · Maquete 3D</span>
+        <span class="tag-ativo">${MODO_CALIBRAR ? "Calibrando…" : "Ativo · Maquete 3D"}</span>
       </div>
-      <div class="palco-3d">
-        <img src="${esc(salao1.imagem_3d)}" alt="Salão 1 Jiquitaia">
+      <div class="palco-3d" id="palco-3d">
+        <img class="fundo" src="${esc(salao1.imagem_3d)}" alt="Salão 1 Jiquitaia">
         ${salao1.mesas.map(desenharPino3D).join("")}
       </div>
     </div>
@@ -244,6 +249,18 @@ function desenharMapa() {
       `).join("")}
     </div>
   `;
+
+  if (MODO_CALIBRAR) {
+    const palco = $("#palco-3d");
+    palco.addEventListener("click", (e) => {
+      const r = palco.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width * 100).toFixed(1);
+      const y = ((e.clientY - r.top) / r.height * 100).toFixed(1);
+      palco.insertAdjacentHTML("beforeend",
+        `<span style="position:absolute;left:${x}%;top:${y}%;transform:translate(-50%,-50%);background:#dc2626;color:#fff;font-size:10px;font-weight:700;padding:1px 4px;border-radius:4px;z-index:9999;pointer-events:none">[${x}, ${y}]</span>`);
+      console.log(`[${x}, ${y}]`);
+    });
+  }
 }
 
 function desenharConfirmados() {
@@ -276,6 +293,8 @@ function reservaPorId(id) {
 }
 
 document.addEventListener("click", (ev) => {
+  if (MODO_CALIBRAR && ev.target.closest("#palco-3d")) return;
+
   const btn = ev.target.closest("[data-acao]");
   if (btn) {
     const id = +btn.dataset.id;
@@ -361,5 +380,5 @@ function mudarAba(nome) {
   estado.data = estado.cfg.hoje;
   mudarAba(document.body.dataset.aba || "saloes");
   await carregar();
-  setInterval(carregar, 30000);
+  if (!MODO_CALIBRAR) setInterval(carregar, 30000);
 })();
