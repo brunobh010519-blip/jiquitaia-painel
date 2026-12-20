@@ -1,4 +1,4 @@
-﻿// Painel de reservas — Jiquitaia
+// Painel de reservas — Jiquitaia
 
 const estado = {
   cfg: null,
@@ -177,7 +177,7 @@ function desenharPino3D(mesa) {
 
   const assentos = oc
     ? (mesa.cadeiras || []).slice(0, oc.pessoas).map(([cx, cy]) =>
-        `<div class="boneco-cadeira" style="left:${cx}%;top:${cy}%">${BONECO.replace("ATIVO", "ativo")}</div>`
+        `<img class="boneco-cadeira" src="/static/img/boneco-3d.png" alt="Cliente sentado" style="left:${cx}%;top:${cy}%">`
       ).join("")
     : "";
 

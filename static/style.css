@@ -217,26 +217,16 @@ input, select {
 .pino-bonecos { display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
 .boneco { width: 9px; height: 13px; color: #fef08a; }
 
-/* Bonequinhos sentados individualmente nas cadeiras */
+/* Bonequinhos 3D sentados individualmente nas cadeiras */
 .boneco-cadeira {
   position: absolute;
-  transform: translate(-50%, -65%);
-  width: 15px;
-  height: 21px;
-  background: #ea580c;
-  border: 1.5px solid #ffffff;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transform: translate(-50%, -68%);
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
   pointer-events: none;
   z-index: 3;
-}
-.boneco-cadeira .boneco {
-  width: 9px;
-  height: 13px;
-  color: #ffffff;
 }
 
 @keyframes pulsar-mesa {
