@@ -1,11 +1,3 @@
-File "/opt/render/project/src/app.py", line 117, in api_config
-  "capacidade": config.capacidade_total(),
-AttributeError: module 'config' has no attribute 'capacidade_total'
-```[cite: 13]
-
-Faltava a função `capacidade_total()` no final do seu `config.py`. Aqui está o **`config.py` completo**, já com `FUSO_HORARIO`, a **Mesa 4 com 4 lugares** e a função `capacidade_total()` incluída no fim:
-
-```python
 # Configuração de salões, mesas, períodos e capacidade — Jiquitaia
 
 FUSO_HORARIO = "America/Sao_Paulo"
