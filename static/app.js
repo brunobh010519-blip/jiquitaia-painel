@@ -175,10 +175,12 @@ function desenharPino3D(mesa) {
     conteudo = `<div class="pino-topo">+ Sentar</div>`;
   }
 
+  // Vira o boneco 3D para olhar na direção do centro da mesa
   const assentos = oc
-    ? (mesa.cadeiras || []).slice(0, oc.pessoas).map(([cx, cy]) =>
-        `<img class="boneco-cadeira" src="/static/img/boneco-3d.png" alt="Cliente sentado" style="left:${cx}%;top:${cy}%">`
-      ).join("")
+    ? (mesa.cadeiras || []).slice(0, oc.pessoas).map(([cx, cy], idx) => {
+        const espelhar = cx > mesa.x ? "espelhado" : "";
+        return `<img class="boneco-cadeira ${espelhar}" src="/static/img/boneco-3d.png" alt="Cliente sentado" style="left:${cx}%;top:${cy}%;animation-delay:${idx * 60}ms">`;
+      }).join("")
     : "";
 
   return `${assentos}<button type="button" class="${classes.join(" ")}" data-mesa="${esc(mesa.id)}"

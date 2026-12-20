@@ -211,28 +211,40 @@ input, select {
 }
 
 .pino-mesa.ocupada {
-  background: rgba(15, 23, 42, 0.88);
-  border-color: #fde68a;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(253, 230, 138, 0.85);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   min-height: auto;
-  padding: 2px 7px;
+  padding: 2px 6px;
+  font-size: 10px;
+  z-index: 5;
 }
 
 .pino-topo { display: flex; align-items: center; justify-content: center; gap: 3px; font-weight: 700; }
-.pino-nome { max-width: 86px; overflow: hidden; text-overflow: ellipsis; }
+.pino-nome { max-width: 82px; overflow: hidden; text-overflow: ellipsis; }
 .pino-bonecos { display: flex; justify-content: center; gap: 2px; margin-top: 2px; }
 .boneco { width: 9px; height: 13px; color: #fef08a; }
 
-/* Bonequinhos 3D sentados individualmente nas cadeiras */
+/* Bonequinhos 3D dinâmicos sentados individualmente nas cadeiras */
 .palco-3d img.boneco-cadeira {
   position: absolute;
-  transform: translate(-50%, -68%);
-  width: 34px;
-  height: 34px;
+  transform: translate(-50%, -72%);
+  width: 48px;
+  height: 48px;
   object-fit: contain;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.55));
   pointer-events: none;
-  z-index: 3;
+  z-index: 4;
+  animation: sentar-pop 0.3s ease-out both;
+}
+
+.palco-3d img.boneco-cadeira.espelhado {
+  transform: translate(-50%, -72%) scaleX(-1);
+}
+
+@keyframes sentar-pop {
+  from { opacity: 0; margin-top: -8px; }
+  to   { opacity: 1; margin-top: 0; }
 }
 
 @keyframes pulsar-mesa {
