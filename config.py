@@ -9,12 +9,14 @@ PERIODOS = {
         "janela_inicio": "12:00",
         "janela_fim": "12:30",
         "horarios": ["12:00", "12:15", "12:30"],
+        "dias_semana": [0, 1, 2, 3, 4, 5, 6],  # segunda a domingo
     },
     "jantar": {
         "nome": "Jantar",
         "janela_inicio": "19:00",
         "janela_fim": "19:30",
         "horarios": ["19:00", "19:15", "19:30"],
+        "dias_semana": [0, 1, 2, 3, 4, 5],  # segunda a sábado (domingo não tem jantar)
     },
 }
 
