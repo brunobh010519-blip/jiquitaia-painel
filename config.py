@@ -1,5 +1,16 @@
+File "/opt/render/project/src/app.py", line 26, in <module>
+  TZ = ZoneInfo(config.FUSO_HORARIO)
+AttributeError: module 'config' has no attribute 'FUSO_HORARIO'
+```[cite: 9]
+
+Quando substituímos o `config.py`, faltou a linha `FUSO_HORARIO = "America/Sao_Paulo"` que o seu `app.py` usa para o horário de Brasília.
+
+Como você prefere sempre o código inteiro pronto para colar, aqui está o **`config.py` completo** já com o `FUSO_HORARIO = "America/Sao_Paulo"` no topo:
+
+```python
 # Configuração de salões, mesas, períodos e capacidade — Jiquitaia
 
+FUSO_HORARIO = "America/Sao_Paulo"
 TETO_RESERVA = 0.70  # 70% da capacidade total para reservas
 
 PERIODOS = {
