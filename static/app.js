@@ -1,5 +1,9 @@
 // Painel de reservas — Jiquitaia
 
+// >>> IMAGEM DO BONECO: para trocar, envie o novo arquivo para static/img/
+// >>> e mude SÓ o nome abaixo (maiúsculas e minúsculas fazem diferença).
+const SPRITE_BONECO = "/static/img/boneco-3d.png";
+
 const estado = {
   cfg: null,
   data: null,
@@ -181,7 +185,7 @@ function desenharPino3D(mesa) {
     ? (mesa.cadeiras || []).slice(0, oc.pessoas).map(([cx, cy], idx) => {
         const espelhar = cx > mesa.x ? "espelhado" : "";
         const z = Math.round(cy * 10);
-        return `<img class="boneco-cadeira ${espelhar}" src="/static/img/boneco-3d.png" alt="Cliente sentado" style="left:${cx}%;top:${cy}%;z-index:${z};animation-delay:${idx * 60}ms">`;
+        return `<img class="boneco-cadeira ${espelhar}" src="${SPRITE_BONECO}" alt="Cliente sentado" style="left:${cx}%;top:${cy}%;z-index:${z};animation-delay:${idx * 60}ms">`;
       }).join("")
     : "";
 
