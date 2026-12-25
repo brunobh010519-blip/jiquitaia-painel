@@ -53,14 +53,13 @@ SALOES = [
             {
                 "id": "mesa3",
                 "nome": "Mesa 3",
-                "lugares": 4,
+                "lugares": 2,
+                "maximo": 2,
                 "x": 68,
                 "y": 51,
                 "cadeiras": [
-                    [64, 49],
-                    [71, 48],
-                    [65, 54],
-                    [72, 53],
+                    [64.5, 56],
+                    [72, 59.5],
                 ],
             },
             {
@@ -132,3 +131,8 @@ SALOES = [
 
 def capacidade_total():
     return sum(m["lugares"] for s in SALOES for m in s["mesas"])
+
+
+def mesa_por_id(mesa_id):
+    """Devolve a mesa (de qualquer salão) com esse id, ou None se não existir."""
+    return next((m for s in SALOES for m in s["mesas"] if m["id"] == mesa_id), None)
